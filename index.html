@@ -1,0 +1,1100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Wedding Invitation Card Editor - Qasim & Amtullah</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Cinzel:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    /* Sage / Olive Botanical Theme - Dark */
+    --bg-page: radial-gradient(circle at 50% 12%, #1c291a 0%, #121c11 50%, #0a1109 100%);
+    --card-bg: rgba(24, 36, 22, 0.88);
+    --card-border: rgba(195, 215, 180, 0.26);
+    --card-glow: 0 16px 45px rgba(10, 18, 9, 0.75);
+    
+    --accent-primary: #78996b;
+    --accent-light: #c2d8b8;
+    --accent-sage: #8fae83;
+    --accent-cream: #f4e8d2;
+    --accent-gold: #dfb967;
+    
+    --btn-primary-grad: linear-gradient(135deg, #446538 0%, #5d834e 50%, #446538 100%);
+    --btn-primary-hover: linear-gradient(135deg, #537a44 0%, #6e995e 50%, #537a44 100%);
+    --btn-gold-grad: linear-gradient(135deg, #8a6c23 0%, #b8933b 50%, #997828 100%);
+    
+    --input-bg: rgba(13, 20, 12, 0.85);
+    --input-border: rgba(195, 215, 180, 0.25);
+    --input-focus-border: #9ec290;
+    --text-primary: #f5f9f3;
+    --text-muted: #b4cbb0;
+    --text-title: #eef5eb;
+    --section-header-color: #c9dec2;
+    --badge-bg: rgba(120, 153, 107, 0.22);
+    --badge-border: rgba(195, 215, 180, 0.4);
+    --event-card-bg: rgba(30, 46, 28, 0.58);
+  }
+
+  [data-theme="light"] {
+    /* Sage / Olive Botanical Theme - Light */
+    --bg-page: radial-gradient(circle at 50% 12%, #f6f9f4 0%, #edf3eb 50%, #e2ece0 100%);
+    --card-bg: rgba(255, 255, 255, 0.94);
+    --card-border: rgba(70, 95, 60, 0.22);
+    --card-glow: 0 16px 40px rgba(40, 60, 35, 0.12);
+    
+    --accent-primary: #476a3b;
+    --accent-light: #34502b;
+    --accent-sage: #537a45;
+    --accent-cream: #7d6530;
+    --accent-gold: #967426;
+    
+    --btn-primary-grad: linear-gradient(135deg, #3d5e32 0%, #517743 100%);
+    --btn-primary-hover: linear-gradient(135deg, #4d7340 0%, #618b52 100%);
+    --btn-gold-grad: linear-gradient(135deg, #7c5f1c 0%, #9d7b29 100%);
+    
+    --input-bg: #ffffff;
+    --input-border: #cfe0ca;
+    --input-focus-border: #476a3b;
+    --text-primary: #152213;
+    --text-muted: #4e6749;
+    --text-title: #22381e;
+    --section-header-color: #2b4525;
+    --badge-bg: rgba(71, 106, 59, 0.12);
+    --badge-border: rgba(71, 106, 59, 0.35);
+    --event-card-bg: #f5f9f3;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  
+  body {
+    font-family: 'Montserrat', sans-serif;
+    background: var(--bg-page);
+    color: var(--text-primary);
+    min-height: 100vh;
+    padding: 24px 16px;
+    transition: background 0.3s ease;
+  }
+
+  /* Shimmering Botanical Ambient Background */
+  .stars-bg {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.55;
+    background-image: 
+      radial-gradient(1.8px 1.8px at 12% 18%, #d5e8ce, rgba(0,0,0,0)),
+      radial-gradient(1.4px 1.4px at 28% 68%, #b2cca9, rgba(0,0,0,0)),
+      radial-gradient(2.2px 2.2px at 48% 12%, #ffffff, rgba(0,0,0,0)),
+      radial-gradient(1.2px 1.2px at 62% 82%, #f4e8d2, rgba(0,0,0,0)),
+      radial-gradient(2px 2px at 78% 32%, #d5e8ce, rgba(0,0,0,0)),
+      radial-gradient(1.5px 1.5px at 88% 62%, #c2d8b8, rgba(0,0,0,0)),
+      radial-gradient(2px 2px at 94% 8%, #ffffff, rgba(0,0,0,0)),
+      radial-gradient(1.6px 1.6px at 32% 48%, #b2cca9, rgba(0,0,0,0));
+    background-size: 550px 550px;
+  }
+
+  .header {
+    text-align: center;
+    margin-bottom: 24px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .theme-toggle-btn {
+    position: absolute;
+    top: 0;
+    right: 20px;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid var(--card-border);
+    color: var(--text-primary);
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    backdrop-filter: blur(8px);
+    transition: all 0.2s ease;
+  }
+
+  .theme-toggle-btn:hover {
+    background: rgba(255, 255, 255, 0.22);
+    transform: scale(1.03);
+  }
+
+  .header h1 {
+    font-family: 'Cinzel', serif;
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    background: linear-gradient(135deg, #ffffff 0%, #e2edd9 50%, #b2cca9 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+    text-shadow: 0 4px 20px rgba(0,0,0,0.5);
+  }
+
+  [data-theme="light"] .header h1 {
+    background: linear-gradient(135deg, #1b3018 0%, #3d6032 50%, #2b4523 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .header p {
+    color: var(--accent-light);
+    font-size: 13px;
+    letter-spacing: 1.2px;
+    font-weight: 500;
+  }
+
+  .container {
+    max-width: 1440px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 500px 1fr;
+    gap: 30px;
+    align-items: start;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* Control Panel */
+  .panel {
+    background: var(--card-bg);
+    border-radius: 20px;
+    padding: 24px;
+    box-shadow: var(--card-glow);
+    border: 1px solid var(--card-border);
+    backdrop-filter: blur(16px);
+    max-height: calc(100vh - 48px);
+    overflow-y: auto;
+    position: sticky;
+    top: 24px;
+  }
+
+  .panel::-webkit-scrollbar {
+    width: 6px;
+  }
+  .panel::-webkit-scrollbar-thumb {
+    background: var(--accent-primary);
+    border-radius: 4px;
+  }
+
+  .section-title {
+    font-family: 'Cinzel', serif;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--section-header-color);
+    border-bottom: 1.5px solid var(--card-border);
+    padding-bottom: 7px;
+    margin: 20px 0 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    letter-spacing: 1.2px;
+  }
+
+  .section-title:first-of-type {
+    margin-top: 0;
+  }
+
+  .quick-badge {
+    background: var(--badge-bg);
+    color: var(--accent-light);
+    border: 1px solid var(--badge-border);
+    font-size: 10.5px;
+    font-family: 'Montserrat', sans-serif;
+    padding: 3px 10px;
+    border-radius: 12px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+  }
+
+  .form-group {
+    margin-bottom: 14px;
+  }
+
+  label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-title);
+    margin-bottom: 6px;
+    letter-spacing: 0.5px;
+  }
+
+  input[type="text"], input[type="number"], select {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--input-border);
+    border-radius: 8px;
+    font-size: 13px;
+    font-family: 'Montserrat', sans-serif;
+    color: var(--text-primary);
+    background: var(--input-bg);
+    transition: all 0.2s ease;
+  }
+
+  input[type="text"]:focus, input[type="number"]:focus, select:focus {
+    outline: none;
+    border-color: var(--input-focus-border);
+    box-shadow: 0 0 0 3px rgba(120, 153, 107, 0.25);
+  }
+
+  .hint {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-top: 4px;
+    font-style: italic;
+  }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .event-card {
+    background: var(--event-card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 12px;
+    padding: 14px;
+    margin-bottom: 12px;
+    transition: border-color 0.2s;
+  }
+  .event-card:hover {
+    border-color: var(--accent-primary);
+  }
+
+  .event-title {
+    font-family: 'Cinzel', serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--accent-light);
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .event-sub {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+
+  .quick-fill-btn {
+    background: none;
+    border: 1px solid var(--card-border);
+    color: var(--accent-light);
+    font-size: 10.5px;
+    padding: 3px 8px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.2s;
+  }
+  .quick-fill-btn:hover {
+    background: var(--accent-primary);
+    color: #fff;
+    border-color: var(--accent-primary);
+  }
+
+  /* Download Options Block */
+  .download-block {
+    background: var(--event-card-bg);
+    border: 1px dashed var(--card-border);
+    border-radius: 14px;
+    padding: 16px;
+    margin-top: 18px;
+  }
+
+  .download-block h3 {
+    font-family: 'Cinzel', serif;
+    font-size: 14px;
+    color: var(--accent-light);
+    margin-bottom: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+  }
+
+  .download-category {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin: 12px 0 6px;
+    letter-spacing: 0.8px;
+  }
+
+  .download-category:first-of-type {
+    margin-top: 0;
+  }
+
+  .actions-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .btn-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    width: 100%;
+    padding: 10px 14px;
+    border: none;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-decoration: none;
+    font-family: 'Montserrat', sans-serif;
+  }
+
+  .btn-primary {
+    background: var(--btn-primary-grad);
+    color: #fff;
+    box-shadow: 0 4px 14px rgba(68, 101, 56, 0.35);
+  }
+
+  .btn-primary:hover {
+    background: var(--btn-primary-hover);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 18px rgba(68, 101, 56, 0.45);
+  }
+
+  .btn-gold {
+    background: var(--btn-gold-grad);
+    color: #fff;
+    box-shadow: 0 4px 14px rgba(138, 108, 35, 0.35);
+  }
+  .btn-gold:hover {
+    filter: brightness(1.1);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 18px rgba(138, 108, 35, 0.45);
+  }
+
+  .btn-outline {
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--text-primary);
+    border: 1px solid var(--card-border);
+  }
+
+  .btn-outline:hover {
+    border-color: var(--accent-light);
+    background: rgba(255, 255, 255, 0.12);
+  }
+
+  .btn-sm {
+    padding: 7px 10px;
+    font-size: 11.5px;
+  }
+
+  /* Preview Canvas Area */
+  .preview-area {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: sticky;
+    top: 24px;
+  }
+
+  .tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 14px;
+    width: 100%;
+    max-width: 520px;
+  }
+
+  .tab-btn {
+    flex: 1;
+    padding: 10px 8px;
+    background: rgba(24, 36, 22, 0.65);
+    border: 1px solid var(--card-border);
+    color: var(--text-muted);
+    font-size: 12px;
+    font-weight: 600;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    backdrop-filter: blur(8px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .tab-btn:hover {
+    color: var(--text-primary);
+    background: rgba(83, 122, 69, 0.4);
+  }
+
+  .tab-btn.active {
+    background: var(--btn-primary-grad);
+    color: #ffffff;
+    border-color: transparent;
+    font-weight: 700;
+    box-shadow: 0 4px 16px rgba(68, 101, 56, 0.4);
+  }
+
+  .canvas-wrapper {
+    width: 100%;
+    max-width: 520px;
+    background: #000;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
+    border: 2px solid var(--card-border);
+    position: relative;
+    aspect-ratio: 388 / 587;
+  }
+
+  canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: contain;
+  }
+
+  .card-nav {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    max-width: 520px;
+    margin-top: 14px;
+  }
+
+  .toast {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    background: #152414;
+    color: #f4e8d2;
+    border: 1px solid var(--accent-primary);
+    padding: 12px 22px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.3s ease;
+    pointer-events: none;
+    z-index: 1000;
+  }
+
+  .toast.show {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  @media (max-width: 1080px) {
+    .container {
+      grid-template-columns: 1fr;
+    }
+    .panel {
+      max-height: none;
+      position: static;
+    }
+    .preview-area {
+      position: static;
+      margin-top: 24px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="stars-bg"></div>
+
+<div class="header">
+  <button type="button" class="theme-toggle-btn" onclick="toggleTheme()" id="themeBtn">☀️ Toggle Theme</button>
+  <h1>Qasim & Amtullah (Amu)</h1>
+  <p>Floral Botanical Wedding Card Suite • Personalize Guest Addressing, Function Counts & High-Res Export</p>
+</div>
+
+<div class="container">
+  <!-- Controls Panel -->
+  <div class="panel">
+    
+    <!-- CARD 1: COVER DETAILS -->
+    <div class="section-title">
+      <span>1. Cover Addressing (Card 1)</span>
+      <span class="quick-badge">Centered • Playfair Serif • 16px</span>
+    </div>
+    
+    <div class="form-group">
+      <label for="coverLine1">To Line (Guest Name / Title)</label>
+      <input type="text" id="coverLine1" placeholder="e.g. Janab Shabbir Bhai & Family" maxlength="70" oninput="renderCurrentCard()" />
+      <div class="hint">Renders centered on the printed line in Playfair Display serif (16px, ivory cream)</div>
+    </div>
+
+    <!-- CARD 2: MAIN WEDDING INVITE -->
+    <div class="section-title">
+      <span>2. Main Wedding Invite (Card 2)</span>
+      <span class="quick-badge">Nikah Ceremony</span>
+    </div>
+
+    <div class="event-card">
+      <div class="event-title">
+        <span>Wedding Ceremony & Nikah</span>
+        <span style="font-size:10.5px; color:var(--accent-light);">Mon, 25th Jan 2027 • 7:30 PM | 8:00 PM</span>
+      </div>
+      <div class="event-sub">
+        <span>Venue: H.K. Bethak 1st floor</span>
+        <span>Centered inside: Ladies ( ) | Gents ( )</span>
+      </div>
+      <div class="grid-2">
+        <div class="form-group" style="margin-bottom:0;">
+          <label for="c2_ladies" style="font-size:11px;">Ladies Count</label>
+          <input id="c2_ladies" type="text" value="02" placeholder="02" maxlength="8" oninput="renderCurrentCard()" />
+        </div>
+        <div class="form-group" style="margin-bottom:0;">
+          <label for="c2_gents" style="font-size:11px;">Gents Count</label>
+          <input id="c2_gents" type="text" value="02" placeholder="02" maxlength="8" oninput="renderCurrentCard()" />
+        </div>
+      </div>
+    </div>
+
+    <!-- CARD 3: FUNCTION DETAILS / SLIDER -->
+    <div class="section-title">
+      <span>3. Function Details (Card 3)</span>
+      <div style="display:flex; gap:6px; align-items:center;">
+        <button type="button" class="quick-fill-btn" onclick="syncAllCounts()">Sync All</button>
+        <span class="quick-badge">2 Functions</span>
+      </div>
+    </div>
+
+    <!-- 1. Darees-Dubala -->
+    <div class="event-card">
+      <div class="event-title">
+        <span>1. Darees-Dubala</span>
+        <span style="font-size:10.5px; color:var(--accent-light);">Mon, 25th Jan 2027 • 01:00 PM</span>
+      </div>
+      <div class="event-sub">
+        <span>Venue: Najmi Hall, Begumpura</span>
+        <span>Centered: Ladies ( ) & Gents ( )</span>
+      </div>
+      <div class="grid-2">
+        <div class="form-group" style="margin-bottom:0;">
+          <label for="c3_darees_ladies" style="font-size:11px;">Ladies Count</label>
+          <input id="c3_darees_ladies" type="text" value="02" placeholder="02" maxlength="8" oninput="renderCurrentCard()" />
+        </div>
+        <div class="form-group" style="margin-bottom:0;">
+          <label for="c3_darees_gents" style="font-size:11px;">Gents Count</label>
+          <input id="c3_darees_gents" type="text" value="02" placeholder="02" maxlength="8" oninput="renderCurrentCard()" />
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. Vevan Navsi -->
+    <div class="event-card">
+      <div class="event-title">
+        <span>2. Vevan Navsi</span>
+        <span style="font-size:10.5px; color:var(--accent-light);">Tue, 26th Jan 2027 • 09:00 PM</span>
+      </div>
+      <div class="event-sub">
+        <span>Venue: H.K. Bethak, Begumpura</span>
+        <span>Centered: Ladies ( ) & Gents ( )</span>
+      </div>
+      <div class="grid-2">
+        <div class="form-group" style="margin-bottom:0;">
+          <label for="c3_vevan_ladies" style="font-size:11px;">Ladies Count</label>
+          <input id="c3_vevan_ladies" type="text" value="02" placeholder="02" maxlength="8" oninput="renderCurrentCard()" />
+        </div>
+        <div class="form-group" style="margin-bottom:0;">
+          <label for="c3_vevan_gents" style="font-size:11px;">Gents Count</label>
+          <input id="c3_vevan_gents" type="text" value="02" placeholder="02" maxlength="8" oninput="renderCurrentCard()" />
+        </div>
+      </div>
+    </div>
+
+    <!-- DOWNLOAD PACKAGES -->
+    <div class="download-block">
+      <h3>Download & Export Options</h3>
+      
+      <!-- Option 1: Complete 3-Card Package -->
+      <div class="download-category">Option 1: Complete 3-Card Package (All Three)</div>
+      <div class="btn-stack">
+        <button class="btn btn-primary" style="font-size:13.5px; padding:12px;" onclick="downloadCompletePackagePDF()">
+          ★ Download Complete 3-Page PDF
+        </button>
+      </div>
+      <div class="actions-grid" style="margin-top:8px;">
+        <button class="btn btn-outline" onclick="downloadAllZip(3)">
+          Download All 3 (ZIP)
+        </button>
+        <button class="btn btn-outline" onclick="downloadAllPNGDirect(3)">
+          Direct 3 PNGs
+        </button>
+      </div>
+
+      <!-- Option 2: Cover & Main Invite Only -->
+      <div class="download-category" style="margin-top:16px;">Option 2: Cover & Main Invite Only (2 Cards)</div>
+      <div class="btn-stack">
+        <button class="btn btn-gold" style="font-size:13.5px; padding:12px;" onclick="downloadTwoPagePDF()">
+          ★ Download Cover & Main Invite PDF (2-Page)
+        </button>
+      </div>
+      <div class="actions-grid" style="margin-top:8px;">
+        <button class="btn btn-outline" onclick="downloadAllZip(2)">
+          Download 2 (ZIP)
+        </button>
+        <button class="btn btn-outline" onclick="downloadAllPNGDirect(2)">
+          Direct 2 PNGs
+        </button>
+      </div>
+
+      <!-- Active Card Download -->
+      <div class="download-category" style="margin-top:16px;">Active Card (Shown in Preview)</div>
+      <div class="actions-grid">
+        <button class="btn btn-outline" onclick="downloadCurrentCardPNG()">
+          Active PNG
+        </button>
+        <button class="btn btn-outline" onclick="downloadCurrentCardPDF()">
+          Active PDF
+        </button>
+      </div>
+
+      <div class="actions-grid" style="margin-top:14px;">
+        <button class="btn btn-outline btn-sm" onclick="clearAllFields()">Reset Fields</button>
+        <button class="btn btn-outline btn-sm" onclick="renderCurrentCard()">Refresh Preview</button>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Preview Panel -->
+  <div class="preview-area">
+    
+    <!-- Tab Controls -->
+    <div class="tabs">
+      <button class="tab-btn active" id="tab0" onclick="switchCard(0)">
+        <span>1. Cover Card</span>
+      </button>
+      <button class="tab-btn" id="tab1" onclick="switchCard(1)">
+        <span>2. Main Invite</span>
+      </button>
+      <button class="tab-btn" id="tab2" onclick="switchCard(2)">
+        <span>3. Function Details</span>
+      </button>
+    </div>
+
+    <!-- Live Canvas -->
+    <div class="canvas-wrapper">
+      <canvas id="cardCanvas" width="1552" height="2348"></canvas>
+    </div>
+
+    <!-- Navigation Below Canvas -->
+    <div class="card-nav">
+      <button class="btn btn-outline btn-sm" onclick="navigateCard(-1)">← Previous</button>
+      <span style="color:var(--accent-light); font-size:13px; font-weight:600; align-self:center;" id="cardIndicator">Card 1 of 3 (Cover Card)</span>
+      <button class="btn btn-outline btn-sm" onclick="navigateCard(1)">Next →</button>
+    </div>
+
+  </div>
+</div>
+
+<div id="toast" class="toast">Downloaded successfully!</div>
+
+<!-- Preload cards_data.js for instant offline base64 rendering -->
+<script src="cards_data.js"></script>
+
+<!-- Dependencies for PDF & ZIP Export -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+
+<script>
+// State & Assets
+let currentCardIndex = 0;
+
+const cardTitles = ["1_Cover_Card", "2_Main_Invitation", "3_Function_Details"];
+const cardLabels = [
+  "Card 1 of 3 (Cover Card)",
+  "Card 2 of 3 (Main Invitation)",
+  "Card 3 of 3 (Function Details)"
+];
+
+// Scale Factor: 4x resolution of 388x587 for ultra crisp rendering
+const SCALE = 4;
+const CANVAS_WIDTH = 388 * SCALE;  // 1552
+const CANVAS_HEIGHT = 587 * SCALE; // 2348
+
+// Canvas Context
+const canvas = document.getElementById('cardCanvas');
+canvas.width = CANVAS_WIDTH;
+canvas.height = CANVAS_HEIGHT;
+const ctx = canvas.getContext('2d');
+
+// Preload Images
+const imgCard1 = new Image();
+const imgCard2 = new Image();
+const imgCard3 = new Image();
+
+// Use base64 if cards_data.js is loaded, else local fallback
+imgCard1.src = (typeof CARD_COVER_B64 !== 'undefined' && CARD_COVER_B64) ? "data:image/png;base64," + CARD_COVER_B64 : "Amu Final Card.png";
+imgCard2.src = (typeof CARD_GENERIC_B64 !== 'undefined' && CARD_GENERIC_B64) ? "data:image/png;base64," + CARD_GENERIC_B64 : "Amu Final Card generic.png";
+imgCard3.src = (typeof CARD_SLIDER_B64 !== 'undefined' && CARD_SLIDER_B64) ? "data:image/png;base64," + CARD_SLIDER_B64 : "Amu Final Card slider.png";
+
+const cardImages = [imgCard1, imgCard2, imgCard3];
+
+// Re-render when any image completes loading
+cardImages.forEach(img => {
+  img.onload = () => { renderCurrentCard(); };
+});
+
+function switchCard(index) {
+  currentCardIndex = index;
+  for (let i = 0; i < 3; i++) {
+    const tab = document.getElementById(`tab${i}`);
+    if (tab) tab.classList.toggle('active', i === index);
+  }
+  document.getElementById('cardIndicator').innerText = cardLabels[index];
+  renderCurrentCard();
+}
+
+function navigateCard(delta) {
+  let next = currentCardIndex + delta;
+  if (next < 0) next = 2;
+  if (next > 2) next = 0;
+  switchCard(next);
+}
+
+function syncAllCounts() {
+  const l = document.getElementById('c2_ladies').value || '02';
+  const g = document.getElementById('c2_gents').value || '02';
+  
+  // Update all function counts on Card 3
+  document.getElementById('c3_darees_ladies').value = l;
+  document.getElementById('c3_darees_gents').value = g;
+  document.getElementById('c3_vevan_ladies').value = l;
+  document.getElementById('c3_vevan_gents').value = g;
+  
+  renderCurrentCard();
+  showToast(`Synced Ladies: ${l}, Gents: ${g} across all functions!`);
+}
+
+/**
+ * Draw fitted text that automatically scales down if it exceeds max width.
+ */
+function drawFittedText(targetCtx, text, x, y, maxW, initialFontSize, fontFamily, align, color, baseline, isItalic, fontWeight) {
+  if (!text) return;
+  let fontSize = initialFontSize;
+  const style = isItalic ? 'italic ' : '';
+  const weight = fontWeight ? fontWeight + ' ' : '';
+  targetCtx.font = `${style}${weight}${fontSize}px ${fontFamily}`;
+  let textWidth = targetCtx.measureText(text).width;
+  while (textWidth > maxW && fontSize > (8 * SCALE)) {
+    fontSize -= 2;
+    targetCtx.font = `${style}${weight}${fontSize}px ${fontFamily}`;
+    textWidth = targetCtx.measureText(text).width;
+  }
+  targetCtx.textAlign = align;
+  targetCtx.textBaseline = baseline || 'alphabetic';
+  targetCtx.fillStyle = color;
+  targetCtx.fillText(text, x, y);
+}
+
+function renderCardToContext(targetCtx, cardIndex) {
+  const img = cardImages[cardIndex];
+  const w = CANVAS_WIDTH;
+  const h = CANVAS_HEIGHT;
+
+  if (targetCtx.canvas.width !== w || targetCtx.canvas.height !== h) {
+    targetCtx.canvas.width = w;
+    targetCtx.canvas.height = h;
+  }
+
+  targetCtx.clearRect(0, 0, w, h);
+  if (img.complete && img.naturalWidth > 0) {
+    targetCtx.imageSmoothingEnabled = true;
+    targetCtx.imageSmoothingQuality = 'high';
+    targetCtx.drawImage(img, 0, 0, w, h);
+  }
+
+  // Warm ivory cream matching the card's printed text and calligraphy
+  const creamColor = "#f4e8d2";
+  const playfairFont = "'Playfair Display', Georgia, serif";
+
+  if (cardIndex === 0) {
+    // ==========================================
+    // CARD 1: COVER CARD (Centered To Line)
+    // ==========================================
+    const line1 = (document.getElementById('coverLine1').value || '').trim();
+
+    // 16px font size requested by user (16 * SCALE = 64px on 1552x2348 canvas)
+    const fontSize = 16 * SCALE;
+    
+    // Underline line on 388x587 card:
+    // Starts at X=110, ends at X=298 (center is 204).
+    // With requested -8px horizontal nudge: X = (204 - 8) = 196.
+    // Vertical nudge: 0px. Baseline Y = 451.
+    const posX = (204 - 8) * SCALE; // 196 * SCALE = 784
+    const baselineY = 451 * SCALE;  // 1804
+    const maxLineW = 186 * SCALE;   // 744 (full underline span)
+
+    targetCtx.save();
+    if (line1) {
+      drawFittedText(
+        targetCtx,
+        line1,
+        posX,
+        baselineY,
+        maxLineW,
+        fontSize,
+        playfairFont,
+        "center",
+        creamColor,
+        "alphabetic",
+        false,
+        "600"
+      );
+    }
+    targetCtx.restore();
+  } 
+  else if (cardIndex === 1) {
+    // ==========================================
+    // CARD 2: MAIN WEDDING INVITE (GENERIC)
+    // ==========================================
+    // Printed Line: "Ladies (   ) | Gents (   )" at Y center = 441
+    // Exact parenthesis centers:
+    // Ladies: ( at X=159, ) at X=187 -> Center = 173.0
+    // Gents:  ( at X=231, ) at X=258 -> Center = 244.5 (mathematically centered between parentheses)
+    const numFontSize = 13 * SCALE;
+    const targetY = 441 * SCALE;
+
+    const c2Ladies = (document.getElementById('c2_ladies').value || '').trim();
+    const c2Gents = (document.getElementById('c2_gents').value || '').trim();
+
+    targetCtx.save();
+    if (c2Ladies) {
+      drawFittedText(targetCtx, c2Ladies, 173 * SCALE, targetY, 26 * SCALE, numFontSize, playfairFont, "center", creamColor, "middle", false, "bold");
+    }
+    if (c2Gents) {
+      drawFittedText(targetCtx, c2Gents, 244.5 * SCALE, targetY, 26 * SCALE, numFontSize, playfairFont, "center", creamColor, "middle", false, "bold");
+    }
+    targetCtx.restore();
+  }
+  else if (cardIndex === 2) {
+    // ==========================================
+    // CARD 3: FUNCTION DETAILS / SLIDER (2 EVENTS)
+    // ==========================================
+    const numFontSize = 13 * SCALE;
+
+    // 1. Darees-Dubala:
+    // Ladies ( at X=200, ) at X=226 -> Center = 213.0, Y = 226
+    // Gents  ( at X=199, ) at X=225 -> Center = 212.0, Y = 244
+    const d_ladies = (document.getElementById('c3_darees_ladies').value || '').trim();
+    const d_gents = (document.getElementById('c3_darees_gents').value || '').trim();
+
+    targetCtx.save();
+    if (d_ladies) {
+      drawFittedText(targetCtx, d_ladies, 213 * SCALE, 226 * SCALE, 24 * SCALE, numFontSize, playfairFont, "center", creamColor, "middle", false, "bold");
+    }
+    if (d_gents) {
+      drawFittedText(targetCtx, d_gents, 212 * SCALE, 244 * SCALE, 24 * SCALE, numFontSize, playfairFont, "center", creamColor, "middle", false, "bold");
+    }
+
+    // 2. Vevan Navsi:
+    // Ladies ( at X=200, ) at X=226 -> Center = 213.0, Y = 459
+    // Gents  ( at X=199, ) at X=225 -> Center = 212.0, Y = 477
+    const v_ladies = (document.getElementById('c3_vevan_ladies').value || '').trim();
+    const v_gents = (document.getElementById('c3_vevan_gents').value || '').trim();
+
+    if (v_ladies) {
+      drawFittedText(targetCtx, v_ladies, 213 * SCALE, 459 * SCALE, 24 * SCALE, numFontSize, playfairFont, "center", creamColor, "middle", false, "bold");
+    }
+    if (v_gents) {
+      drawFittedText(targetCtx, v_gents, 212 * SCALE, 477 * SCALE, 24 * SCALE, numFontSize, playfairFont, "center", creamColor, "middle", false, "bold");
+    }
+    targetCtx.restore();
+  }
+}
+
+function renderCurrentCard() {
+  renderCardToContext(ctx, currentCardIndex);
+}
+
+function getRenderedCardCanvas(cardIndex) {
+  const offCanvas = document.createElement('canvas');
+  offCanvas.width = CANVAS_WIDTH;
+  offCanvas.height = CANVAS_HEIGHT;
+  const offCtx = offCanvas.getContext('2d');
+  renderCardToContext(offCtx, cardIndex);
+  return offCanvas;
+}
+
+function getGuestName() {
+  const l1 = (document.getElementById('coverLine1').value || '').trim();
+  const name = l1 || 'Wedding_Invite';
+  return name.replace(/[/\\:*?"<>|]+/g, '').replace(/\s+/g, ' ').trim();
+}
+
+// Download Active Card PNG
+function downloadCurrentCardPNG() {
+  renderCurrentCard();
+  const guest = getGuestName();
+  const fileName = `${guest} - ${cardTitles[currentCardIndex]}.png`;
+  const link = document.createElement('a');
+  link.href = canvas.toDataURL('image/png');
+  link.download = fileName;
+  link.click();
+  showToast(`Downloaded: ${fileName}`);
+}
+
+// Download Active Card PDF
+function downloadCurrentCardPDF() {
+  renderCurrentCard();
+  if (!window.jspdf) { alert("jsPDF library loading... please try again."); return; }
+  const { jsPDF } = window.jspdf;
+  const pdfW = 595.28;
+  const pdfH = pdfW / (388 / 587); // Exact 900.62 pt
+  const pdf = new jsPDF({ orientation: 'portrait', unit: 'pt', format: [pdfW, pdfH] });
+  const dataUrl = canvas.toDataURL('image/jpeg', 0.96);
+  pdf.addImage(dataUrl, 'JPEG', 0, 0, pdfW, pdfH, undefined, 'FAST');
+  
+  const guest = getGuestName();
+  const fileName = `${guest} - ${cardTitles[currentCardIndex]}.pdf`;
+  pdf.save(fileName);
+  showToast(`Downloaded: ${fileName}`);
+}
+
+// Download Option 1: Complete 3-Page PDF Package (All Three Cards)
+function downloadCompletePackagePDF() {
+  if (!window.jspdf) { alert("jsPDF library loading... please try again."); return; }
+  const { jsPDF } = window.jspdf;
+  const pdfW = 595.28;
+  const pdfH = pdfW / (388 / 587);
+  const pdf = new jsPDF({ orientation: 'portrait', unit: 'pt', format: [pdfW, pdfH] });
+
+  for (let i = 0; i < 3; i++) {
+    if (i > 0) pdf.addPage([pdfW, pdfH], 'portrait');
+    const c = getRenderedCardCanvas(i);
+    pdf.addImage(c.toDataURL('image/jpeg', 0.96), 'JPEG', 0, 0, pdfW, pdfH, undefined, 'FAST');
+  }
+
+  const guest = getGuestName();
+  const fileName = `${guest} - Complete Wedding Invitation (3-Page).pdf`;
+  pdf.save(fileName);
+  showToast(`Downloaded Complete 3-Page PDF!`);
+}
+
+// Download Option 2: 2-Page PDF Package (Cover & Main Invite Only)
+function downloadTwoPagePDF() {
+  if (!window.jspdf) { alert("jsPDF library loading... please try again."); return; }
+  const { jsPDF } = window.jspdf;
+  const pdfW = 595.28;
+  const pdfH = pdfW / (388 / 587);
+  const pdf = new jsPDF({ orientation: 'portrait', unit: 'pt', format: [pdfW, pdfH] });
+
+  for (let i = 0; i < 2; i++) {
+    if (i > 0) pdf.addPage([pdfW, pdfH], 'portrait');
+    const c = getRenderedCardCanvas(i);
+    pdf.addImage(c.toDataURL('image/jpeg', 0.96), 'JPEG', 0, 0, pdfW, pdfH, undefined, 'FAST');
+  }
+
+  const guest = getGuestName();
+  const fileName = `${guest} - Cover & Main Invite (2-Page).pdf`;
+  pdf.save(fileName);
+  showToast(`Downloaded Cover & Main Invite 2-Page PDF!`);
+}
+
+// Download All PNGs as ZIP (count = 3 for all, 2 for cover & main invite)
+function downloadAllZip(count = 3) {
+  if (!window.JSZip || !window.saveAs) {
+    downloadAllPNGDirect(count);
+    return;
+  }
+  const zip = new JSZip();
+  const guest = getGuestName();
+  const total = Math.min(count, 3);
+
+  for (let i = 0; i < total; i++) {
+    const c = getRenderedCardCanvas(i);
+    const dataUrl = c.toDataURL('image/png');
+    const base64Data = dataUrl.replace(/^data:image\/png;base64,/, '');
+    zip.file(`${guest} - ${cardTitles[i]}.png`, base64Data, { base64: true });
+  }
+
+  const zipName = total === 3 
+    ? `${guest} - Wedding Invitation (All 3 Cards).zip`
+    : `${guest} - Wedding Invitation (Cover & Main Invite).zip`;
+
+  zip.generateAsync({ type: 'blob' }).then(content => {
+    saveAs(content, zipName);
+    showToast(`Downloaded ${total} cards ZIP package!`);
+  });
+}
+
+// Download PNGs directly (staggered download)
+function downloadAllPNGDirect(count = 3) {
+  const guest = getGuestName();
+  const total = Math.min(count, 3);
+  for (let i = 0; i < total; i++) {
+    setTimeout(() => {
+      const c = getRenderedCardCanvas(i);
+      const link = document.createElement('a');
+      link.href = c.toDataURL('image/png');
+      link.download = `${guest} - ${cardTitles[i]}.png`;
+      link.click();
+    }, i * 400);
+  }
+  showToast(`Downloading ${total} PNG cards for ${guest}...`);
+}
+
+function clearAllFields() {
+  document.getElementById('coverLine1').value = '';
+  document.getElementById('c2_ladies').value = '02';
+  document.getElementById('c2_gents').value = '02';
+  document.getElementById('c3_darees_ladies').value = '02';
+  document.getElementById('c3_darees_gents').value = '02';
+  document.getElementById('c3_vevan_ladies').value = '02';
+  document.getElementById('c3_vevan_gents').value = '02';
+  renderCurrentCard();
+  showToast("Reset all fields to defaults!");
+}
+
+function toggleTheme() {
+  const current = document.documentElement.getAttribute('data-theme');
+  const next = current === 'light' ? 'dark' : 'light';
+  document.documentElement.setAttribute('data-theme', next);
+  const btn = document.getElementById('themeBtn');
+  if (btn) {
+    btn.innerText = next === 'light' ? '🌙 Dark Mode' : '☀️ Light Mode';
+  }
+}
+
+function showToast(msg) {
+  const toast = document.getElementById('toast');
+  toast.innerText = msg;
+  toast.classList.add('show');
+  setTimeout(() => {
+    toast.classList.remove('show');
+  }, 2500);
+}
+
+window.onload = () => {
+  renderCurrentCard();
+};
+</script>
+
+</body>
+</html>
