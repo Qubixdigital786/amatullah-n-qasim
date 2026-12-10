@@ -463,7 +463,7 @@
     box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
     border: 2px solid var(--card-border);
     position: relative;
-    aspect-ratio: 388 / 587;
+    aspect-ratio: 675 / 1024;
   }
 
   canvas {
@@ -733,10 +733,10 @@ const cardLabels = [
   "Card 3 of 3 (Function Details)"
 ];
 
-// Scale Factor: 4x resolution of 388x587 for ultra crisp rendering
-const SCALE = 4;
-const CANVAS_WIDTH = 388 * SCALE;  // 1552
-const CANVAS_HEIGHT = 587 * SCALE; // 2348
+// Scale Factor: 3x resolution of 675x1024 for ultra crisp rendering
+const SCALE = 3;
+const CANVAS_WIDTH = 675 * SCALE;  // 2025
+const CANVAS_HEIGHT = 1024 * SCALE; // 3072
 
 // Canvas Context
 const canvas = document.getElementById('cardCanvas');
@@ -802,7 +802,7 @@ function drawFittedText(targetCtx, text, x, y, maxW, initialFontSize, fontFamily
   const weight = fontWeight ? fontWeight + ' ' : '';
   targetCtx.font = `${style}${weight}${fontSize}px ${fontFamily}`;
   let textWidth = targetCtx.measureText(text).width;
-  while (textWidth > maxW && fontSize > (8 * SCALE)) {
+  while (textWidth > maxW && fontSize > (14 * SCALE)) {
     fontSize -= 2;
     targetCtx.font = `${style}${weight}${fontSize}px ${fontFamily}`;
     textWidth = targetCtx.measureText(text).width;
@@ -840,16 +840,15 @@ function renderCardToContext(targetCtx, cardIndex) {
     // ==========================================
     const line1 = (document.getElementById('coverLine1').value || '').trim();
 
-    // 16px font size requested by user (16 * SCALE = 64px on 1552x2348 canvas)
-    const fontSize = 16 * SCALE;
+    // Proportional font size for 675x1024 base card (28 * SCALE = 84px on 2025x3072 canvas)
+    const fontSize = 28 * SCALE;
     
-    // Underline line on 388x587 card:
-    // Starts at X=110, ends at X=298 (center is 204).
-    // With requested -8px horizontal nudge: X = (204 - 8) = 196.
-    // Vertical nudge: 0px. Baseline Y = 451.
-    const posX = (204 - 8) * SCALE; // 196 * SCALE = 784
-    const baselineY = 451 * SCALE;  // 1804
-    const maxLineW = 186 * SCALE;   // 744 (full underline span)
+    // Underline line on 676x1024 card:
+    // Starts at X=191, ends at X=521 (center is 356).
+    // Underline Y = 791. Baseline Y = 787.
+    const posX = 356 * SCALE;
+    const baselineY = 787 * SCALE;
+    const maxLineW = 324 * SCALE;
 
     targetCtx.save();
     if (line1) {
@@ -874,22 +873,22 @@ function renderCardToContext(targetCtx, cardIndex) {
     // ==========================================
     // CARD 2: MAIN WEDDING INVITE (GENERIC)
     // ==========================================
-    // Printed Line: "Ladies (   ) | Gents (   )" at Y center = 441
+    // Printed Line: "Ladies (   ) | Gents (   )" at Y center = 770 on 675x1024
     // Exact parenthesis centers:
-    // Ladies: ( at X=159, ) at X=187 -> Center = 173.0
-    // Gents:  ( at X=231, ) at X=258 -> Center = 244.5 (mathematically centered between parentheses)
-    const numFontSize = 13 * SCALE;
-    const targetY = 441 * SCALE;
+    // Ladies: ( at X=278, ) at X=325 -> Center = 301.5
+    // Gents:  ( at X=404, ) at X=451 -> Center = 427.5
+    const numFontSize = 22 * SCALE;
+    const targetY = 770 * SCALE;
 
     const c2Ladies = (document.getElementById('c2_ladies').value || '').trim();
     const c2Gents = (document.getElementById('c2_gents').value || '').trim();
 
     targetCtx.save();
     if (c2Ladies) {
-      drawFittedText(targetCtx, c2Ladies, 173 * SCALE, targetY, 26 * SCALE, numFontSize, playfairFont, "center", creamColor, "middle", false, "bold");
+      drawFittedText(targetCtx, c2Ladies, 301.5 * SCALE, targetY, 44 * SCALE, numFontSize, playfairFont, "center", creamColor, "middle", false, "bold");
     }
     if (c2Gents) {
-      drawFittedText(targetCtx, c2Gents, 244.5 * SCALE, targetY, 26 * SCALE, numFontSize, playfairFont, "center", creamColor, "middle", false, "bold");
+      drawFittedText(targetCtx, c2Gents, 427.5 * SCALE, targetY, 44 * SCALE, numFontSize, playfairFont, "center", creamColor, "middle", false, "bold");
     }
     targetCtx.restore();
   }
@@ -897,33 +896,33 @@ function renderCardToContext(targetCtx, cardIndex) {
     // ==========================================
     // CARD 3: FUNCTION DETAILS / SLIDER (2 EVENTS)
     // ==========================================
-    const numFontSize = 13 * SCALE;
+    const numFontSize = 22 * SCALE;
 
     // 1. Darees-Dubala:
-    // Ladies ( at X=200, ) at X=226 -> Center = 213.0, Y = 226
-    // Gents  ( at X=199, ) at X=225 -> Center = 212.0, Y = 244
+    // Ladies ( at X=348, ) at X=391 -> Center = 369.5, Y = 394.5
+    // Gents  ( at X=347, ) at X=390 -> Center = 368.5, Y = 425
     const d_ladies = (document.getElementById('c3_darees_ladies').value || '').trim();
     const d_gents = (document.getElementById('c3_darees_gents').value || '').trim();
 
     targetCtx.save();
     if (d_ladies) {
-      drawFittedText(targetCtx, d_ladies, 213 * SCALE, 226 * SCALE, 24 * SCALE, numFontSize, playfairFont, "center", creamColor, "middle", false, "bold");
+      drawFittedText(targetCtx, d_ladies, 369.5 * SCALE, 394.5 * SCALE, 40 * SCALE, numFontSize, playfairFont, "center", creamColor, "middle", false, "bold");
     }
     if (d_gents) {
-      drawFittedText(targetCtx, d_gents, 212 * SCALE, 244 * SCALE, 24 * SCALE, numFontSize, playfairFont, "center", creamColor, "middle", false, "bold");
+      drawFittedText(targetCtx, d_gents, 368.5 * SCALE, 425 * SCALE, 40 * SCALE, numFontSize, playfairFont, "center", creamColor, "middle", false, "bold");
     }
 
     // 2. Vevan Navsi:
-    // Ladies ( at X=200, ) at X=226 -> Center = 213.0, Y = 459
-    // Gents  ( at X=199, ) at X=225 -> Center = 212.0, Y = 477
+    // Ladies ( at X=348, ) at X=391 -> Center = 369.5, Y = 801.5
+    // Gents  ( at X=347, ) at X=390 -> Center = 368.5, Y = 832.5
     const v_ladies = (document.getElementById('c3_vevan_ladies').value || '').trim();
     const v_gents = (document.getElementById('c3_vevan_gents').value || '').trim();
 
     if (v_ladies) {
-      drawFittedText(targetCtx, v_ladies, 213 * SCALE, 459 * SCALE, 24 * SCALE, numFontSize, playfairFont, "center", creamColor, "middle", false, "bold");
+      drawFittedText(targetCtx, v_ladies, 369.5 * SCALE, 801.5 * SCALE, 40 * SCALE, numFontSize, playfairFont, "center", creamColor, "middle", false, "bold");
     }
     if (v_gents) {
-      drawFittedText(targetCtx, v_gents, 212 * SCALE, 477 * SCALE, 24 * SCALE, numFontSize, playfairFont, "center", creamColor, "middle", false, "bold");
+      drawFittedText(targetCtx, v_gents, 368.5 * SCALE, 832.5 * SCALE, 40 * SCALE, numFontSize, playfairFont, "center", creamColor, "middle", false, "bold");
     }
     targetCtx.restore();
   }
@@ -966,7 +965,7 @@ function downloadCurrentCardPDF() {
   if (!window.jspdf) { alert("jsPDF library loading... please try again."); return; }
   const { jsPDF } = window.jspdf;
   const pdfW = 595.28;
-  const pdfH = pdfW / (388 / 587); // Exact 900.62 pt
+  const pdfH = pdfW / (675 / 1024); // Exact aspect ratio match
   const pdf = new jsPDF({ orientation: 'portrait', unit: 'pt', format: [pdfW, pdfH] });
   const dataUrl = canvas.toDataURL('image/jpeg', 0.96);
   pdf.addImage(dataUrl, 'JPEG', 0, 0, pdfW, pdfH, undefined, 'FAST');
@@ -982,7 +981,7 @@ function downloadCompletePackagePDF() {
   if (!window.jspdf) { alert("jsPDF library loading... please try again."); return; }
   const { jsPDF } = window.jspdf;
   const pdfW = 595.28;
-  const pdfH = pdfW / (388 / 587);
+  const pdfH = pdfW / (675 / 1024);
   const pdf = new jsPDF({ orientation: 'portrait', unit: 'pt', format: [pdfW, pdfH] });
 
   for (let i = 0; i < 3; i++) {
@@ -1002,7 +1001,7 @@ function downloadTwoPagePDF() {
   if (!window.jspdf) { alert("jsPDF library loading... please try again."); return; }
   const { jsPDF } = window.jspdf;
   const pdfW = 595.28;
-  const pdfH = pdfW / (388 / 587);
+  const pdfH = pdfW / (675 / 1024);
   const pdf = new jsPDF({ orientation: 'portrait', unit: 'pt', format: [pdfW, pdfH] });
 
   for (let i = 0; i < 2; i++) {
